@@ -1,7 +1,7 @@
 +++
 title = "About"
 description = "About Miguel Filipe"
-date = "2026-05-21"
+date = "2026-08-14"
 +++
 
 I'm Miguel Mascarenhas Filipe, and I like to solve problems so much that one of my mottos is *"problems are waiting to be solved"*. On Twitter: *"Sui generis, creative & adventurer. Loves distributed systems, hard problems, and First Principles Engineering"*.
@@ -9,6 +9,10 @@ I'm Miguel Mascarenhas Filipe, and I like to solve problems so much that one of 
 I'm an engineer & hacker, currently at Railway.
 
 My professional background has a ~6y stint on large scale distributed (and high throughput) systems at AWS/DynamoDB and Microsoft/Skype, and ~12y on startup environments from 20 to 250 people. My [resume](/resume.pdf) has more detail on my work and experience.
+
+## Résumé
+
+📄 **[Download my résumé (PDF)](/miguel-filipe-resume.pdf)**
 
 ## About this page
 
@@ -28,7 +32,7 @@ I tend to think out loud during conversations to explain my reasoning further. I
 - I like to think that I'm a first-principles-thinking person and always prefer to continuously iterate and improve on specific work practices and tech.
 - I do welcome unplanned conversations or talks about a problem that recently arose (such as a production issue) or brainstorming creative uses of a system/technology for a problem.
 - I tend to follow a weekly flow for my work streams and I believe "planning helps us improvise better" — planning is essential but nothing is set in stone and we should learn and act based on new information as it arises.
-- I'm not a morning person; before my two daughters I used to be a night owl :-)
+- I'm not a morning person; before my three kids (two girls and a boy) I used to be a night owl :-)
 - Every time I find something that should be improved, either in tech or in workflows or procedures, I always try to clarify the problem and propose a solution in a productive way.
 
 ## Personality style
@@ -83,3 +87,4 @@ Books and authors I heartily recommend:
 ## Other things on this site
 
 - [Papers & Talks](/papers/) — talks I've given, slides, and notes (incl. ["A view under the hood" of DynamoDB](/papers/dynamodb-view-under-the-hood/)).
+- [Résumé (PDF)](/miguel-filipe-resume.pdf) — the short version of the above.
