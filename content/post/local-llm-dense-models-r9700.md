@@ -1,14 +1,11 @@
 ---
 title: "Dense LLMs on a Radeon R9700, and the end of exam_v3"
 date: 2026-08-09T18:00:00+01:00
-_build:
-  list: never      # published, but not linked from the home page or RSS
-  render: always
 ---
 
 *August 2026*[^1]
 
-*Part 5/6 — [Part 6](https://blog.mfilipe.eu/post/local-llm-terminal-bench/) ← **Part 5** ← [Part 4](https://blog.mfilipe.eu/post/benchmarking_llms-v3-rebuild/) ← [Part 3](https://blog.mfilipe.eu/post/local-llm-coding-harder-test/) ← [Part 2](https://blog.mfilipe.eu/post/local-llm-performance-framework13/) ← [Part 1](https://blog.mfilipe.eu/post/benchmarking-local-llms-go-coding/)*
+*Part 5/7 — [Part 7](https://blog.mfilipe.eu/post/local-llm-qwen4-r9700/) ← [Part 6](https://blog.mfilipe.eu/post/local-llm-terminal-bench/) ← **Part 5** ← [Part 4](https://blog.mfilipe.eu/post/benchmarking_llms-v3-rebuild/) ← [Part 3](https://blog.mfilipe.eu/post/local-llm-coding-harder-test/) ← [Part 2](https://blog.mfilipe.eu/post/local-llm-performance-framework13/) ← [Part 1](https://blog.mfilipe.eu/post/benchmarking-local-llms-go-coding/)*
 
 [^1]: Co-authored with Claude Opus 5.
 

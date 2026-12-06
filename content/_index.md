@@ -8,6 +8,9 @@ Most of the writing lives under **[Posts](/post/)**. Talks I've given, slides, a
 
 ## Recent
 
+- *Dec 2026* — [Radiance vs llama.cpp on a Radeon R9700, plus Qwen4 and Inkling-2-Mini](/post/local-llm-qwen4-r9700/)
+- *Aug 2026* — [Running a subset of Terminal-Bench to evaluate local models on an R9700](/post/local-llm-terminal-bench/)
+- *Aug 2026* — [Dense LLMs on a Radeon R9700, and the end of exam_v3](/post/local-llm-dense-models-r9700/)
 - *Jul 2026* — [DEBS 2026: DuneCP, an event-driven control plane for DuneSQL](/post/debs-2026-dunecp/)
 - *May 2026* — [Testing LLMs is hard, doubly hard when the testplan and code are vibecoded](/post/benchmarking_llms-v3-rebuild/)
 - *Apr 2026* — [Gemma 4 vs Qwen3.5: benchmarking quantized local LLMs on Go coding](/post/local-llm-coding-harder-test/)

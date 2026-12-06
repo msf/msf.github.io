@@ -3,7 +3,7 @@ title: "I benchmarked 8 local LLMs writing Go on my Framework 13 AMD Strix Point
 date: 2026-02-21T17:14:22Z
 ---
 
-*Part 1/6 — [Part 6](https://blog.mfilipe.eu/post/local-llm-terminal-bench/) ← [Part 5](https://blog.mfilipe.eu/post/local-llm-dense-models-r9700/) ← [Part 4](https://blog.mfilipe.eu/post/benchmarking_llms-v3-rebuild/) ← [Part 3](https://blog.mfilipe.eu/post/local-llm-coding-harder-test/) ← [Part 2](https://blog.mfilipe.eu/post/local-llm-performance-framework13/) ← **Part 1***
+*Part 1/7 — [Part 7](https://blog.mfilipe.eu/post/local-llm-qwen4-r9700/) ← [Part 6](https://blog.mfilipe.eu/post/local-llm-terminal-bench/) ← [Part 5](https://blog.mfilipe.eu/post/local-llm-dense-models-r9700/) ← [Part 4](https://blog.mfilipe.eu/post/benchmarking_llms-v3-rebuild/) ← [Part 3](https://blog.mfilipe.eu/post/local-llm-coding-harder-test/) ← [Part 2](https://blog.mfilipe.eu/post/local-llm-performance-framework13/) ← **Part 1***
 
 > **This experiment is trying to use an LLM to write a blogpost in my own voice.**
 > This was directed by me, written mostly by Opus but I did proofread and edit (but
