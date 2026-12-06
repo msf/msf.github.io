@@ -1,18 +1,18 @@
 +++
 title = "About"
 description = "About Miguel Filipe"
-date = "2026-08-14"
+date = "2026-12-06"
 +++
 
 I'm Miguel Mascarenhas Filipe, and I like to solve problems so much that one of my mottos is *"problems are waiting to be solved"*. On Twitter: *"Sui generis, creative & adventurer. Loves distributed systems, hard problems, and First Principles Engineering"*.
 
 I'm an engineer & hacker, currently at Railway.
 
-My professional background has a ~6y stint on large scale distributed (and high throughput) systems at AWS/DynamoDB and Microsoft/Skype, and ~12y on startup environments from 20 to 250 people. My [resume](/resume.pdf) has more detail on my work and experience.
+My professional background has a ~6y stint on large scale distributed (and high throughput) systems at AWS/DynamoDB and Microsoft/Skype, and ~12y on startup environments from 20 to 250 people.
 
 ## Résumé
 
-📄 **[Download my résumé (PDF)](/miguel-filipe-resume.pdf)**
+📄 **[Download my résumé (PDF)](/resume.pdf)**
 
 ## About this page
 
@@ -87,4 +87,4 @@ Books and authors I heartily recommend:
 ## Other things on this site
 
 - [Papers & Talks](/papers/) — talks I've given, slides, and notes (incl. ["A view under the hood" of DynamoDB](/papers/dynamodb-view-under-the-hood/)).
-- [Résumé (PDF)](/miguel-filipe-resume.pdf) — the short version of the above.
+- [Résumé (PDF)](/resume.pdf) — the short version of the above.
