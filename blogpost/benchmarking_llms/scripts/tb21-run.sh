@@ -21,7 +21,7 @@ export PATH="$HOME/.local/bin:$PATH"
 exec harbor run \
   -a terminus-2 \
   -m "openai/$MODEL" \
-  --ak api_base=http://127.0.0.1:8090/v1 \
+  --ak "api_base=${API_BASE:-http://127.0.0.1:8090/v1}" \
   -n 1 \
   -q \
   -o "$LAB/artifacts/results/exam_v4_tb21/jobs" \
