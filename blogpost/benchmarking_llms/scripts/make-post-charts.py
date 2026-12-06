@@ -310,6 +310,101 @@ def chart_throughput_by_model():
                           "exam_v4 runs")
 
 
+def chart_radiance_vs_llama():
+    """Qwen3.8-27B tg and pp on llama.cpp and Radiance, for part 7.
+
+    Two panels, one scale each (tg and pp differ ~30x). Colour is the engine,
+    the same in both panels; row order is identical so a row can be tracked
+    down the figure. "synthetic" is bench.py (1024-token answer, 12.2K-token
+    cold prompt, greedy, one request); "agent load" is per-request server
+    timings from exam runs: llama.cpp b12977 on domain30 (prompts of 512+ new
+    tokens), Radiance 2.2.0 on strat20 (uncached prompts). Sources: wiki
+    llm-exam-suite and part 7's tables.
+    """
+    engine = {"llama.cpp": AMBER, "Radiance": BLUE}
+    rows = [  # (label, engine, tg tok/s, pp tok/s)
+        ("synthetic · llama.cpp b12359", "llama.cpp", 54.0, 1002),
+        ("synthetic · Radiance 2.2.0", "Radiance", 93.6, 2924),
+        ("agent load · llama.cpp b12977", "llama.cpp", 53.0, 757),
+        ("agent load · Radiance 2.2.0", "Radiance", 89.7, 2310),
+    ]
+    row_h, bh = 32, 18
+    panel_gap = 34
+    top_a = 92
+    top_b = top_a + len(rows) * row_h + panel_gap
+    height = top_b + len(rows) * row_h + 26
+    x0, x1 = PAD_L + 20, W - PAD_R - 58
+
+    b = header("Qwen3.8-27B: Radiance against llama.cpp on the R9700",
+               "same model at 4-bit, one request at a time")
+    lx = INSET
+    for name, colour in engine.items():
+        b += bar(lx, 48, 12, 12, colour, r=2, round_left=True)
+        b += text(lx + 18, 58, name, size=12, fill=FG)
+        lx += 18 + 8 * len(name) + 24
+
+    def panel(y_label, title, idx, mx, fmt):
+        s = text(INSET, y_label, title, size=13, weight="600")
+        sx = lambda v: (x1 - x0) * v / mx
+        for i, row in enumerate(rows):
+            y = y_label + 14 + i * row_h
+            v = row[idx]
+            s += text(x0 - 14, y + 13, row[0], size=13, anchor="end")
+            s += bar(x0, y, sx(v), bh, engine[row[1]])
+            s += text(x0 + sx(v) + 10, y + 13, fmt(v), size=13, weight="600")
+        return s
+
+    b += panel(top_a - 14, "Generation (tg)  ·  tokens/s", 2, 100.0, lambda v: f"{v:g}")
+    b += panel(top_b - 14, "Prompt processing (pp)  ·  prompt tokens/s", 3, 3000.0,
+               lambda v: f"{v:,}")
+    b += text(INSET, height - 6,
+              "Radiance: about 1.7x on tg and 3x on pp · same score on domain30, 42 vs 43",
+              size=11, fill=MUTED)
+    return svg(height, b, "Qwen3.8-27B generation and prompt-processing speed on "
+                          "llama.cpp and Radiance")
+
+
+def chart_december_tg():
+    """Generation speed under agent load for every December run, for part 7.
+
+    One panel (tg only): Inkling's and Qwen4-on-Radiance's prompt processing
+    wasn't recorded, because the Radiance test container isn't scraped and its
+    log went with it. Inkling's tg is three requests sampled from the container
+    log mid-run (139, 135, 133); Qwen4 on Radiance is the HDD-bound run stopped
+    after 4 tasks. Qwen3.8 on Radiance is its strat20 run (no domain30 metrics).
+    """
+    engine = {"llama.cpp": AMBER, "Radiance": BLUE}
+    rows = [  # (label, engine, tg tok/s, value label)
+        ("Inkling-2-Mini · Radiance 2.6.0", "Radiance", 135.0, "~135"),
+        ("Qwen3.8-27B · Radiance 2.2.0", "Radiance", 89.7, "90"),
+        ("Qwen4-35B-A3B · llama.cpp b12977", "llama.cpp", 85.3, "85"),
+        ("Qwen3.8-27B · llama.cpp b12977", "llama.cpp", 53.4, "53"),
+        ("Qwen4-35B-A3B · Radiance, HDD", "Radiance", 30.2, "30"),
+    ]
+    row_h, bh = 32, 18
+    top = 92
+    height = top + len(rows) * row_h + 26
+    x0, x1 = PAD_L + 40, W - PAD_R - 58
+    sx = lambda v: (x1 - x0) * v / 150.0
+
+    b = header("Generation speed during the December exam runs",
+               "tokens/s per request, one request at a time, 4-bit models")
+    lx = INSET
+    for name, colour in engine.items():
+        b += bar(lx, 48, 12, 12, colour, r=2, round_left=True)
+        b += text(lx + 18, 58, name, size=12, fill=FG)
+        lx += 18 + 8 * len(name) + 24
+    for i, (name, eng, v, lab) in enumerate(rows):
+        y = top - 14 + i * row_h
+        b += text(x0 - 14, y + 13, name, size=13, anchor="end")
+        b += bar(x0, y, sx(v), bh, engine[eng])
+        b += text(x0 + sx(v) + 10, y + 13, lab, size=13, weight="600")
+    b += text(INSET, height - 6,
+              "Inkling: sampled mid-run · Qwen4 on Radiance: model file on hard drives, "
+              "stopped after 4 tasks", size=11, fill=MUTED)
+    return svg(height, b, "Generation speed in tokens per second for each December run")
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, fn in (("exam-v3-seed-variance", chart_seed_variance),
@@ -320,6 +415,14 @@ def main():
         path = OUT / f"{name}.svg"
         path.write_text(fn())
         print(f"wrote {path}")
+    qwen4 = OUT.parent / "qwen4"
+    qwen4.mkdir(parents=True, exist_ok=True)
+    path = qwen4 / "radiance-vs-llamacpp-qwen38.svg"
+    path.write_text(chart_radiance_vs_llama())
+    print(f"wrote {path}")
+    path = qwen4 / "december-tg-by-run.svg"
+    path.write_text(chart_december_tg())
+    print(f"wrote {path}")
 
 
 if __name__ == "__main__":

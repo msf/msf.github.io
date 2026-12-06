@@ -25,6 +25,8 @@ capped at 8192 tokens per turn, 131072 tokens of context, the terminus-2 agent.
 
 About 1.7x on generation (tg) and 3x on prompt processing (pp), on the same 27B model at 4-bit:
 
+![Qwen3.8-27B speed on llama.cpp and Radiance: synthetic benchmark tg 54 vs 94 tok/s and pp 1002 vs 2924 tok/s; under agent load tg 53 vs 90 and pp 757 vs 2310](/images/qwen4/radiance-vs-llamacpp-qwen38.svg)
+
 | Qwen3.8-27B | tg | pp | measured on |
 |---|---|---|---|
 | llama.cpp b12359 | 54 tok/s | 1002 tok/s | synthetic: 1024-token answer, 12.2K-token cold prompt |
@@ -137,6 +139,11 @@ model this month to solve `mailman` (a mail server with mailing lists).
 | Qwen4-35B-A3B | Radiance 2.6.0 | WIP | | | | | | |
 
 The best August run scored 41; the other December re-runs are in [Part 6](https://blog.mfilipe.eu/post/local-llm-terminal-bench/).
+
+![Generation speed during the December exam runs: Inkling-2-Mini on Radiance about 135 tok/s, Qwen3.8-27B on Radiance 90, Qwen4-35B-A3B on llama.cpp 85, Qwen3.8-27B on llama.cpp 53, Qwen4-35B-A3B on Radiance from hard drives 30](/images/qwen4/december-tg-by-run.svg)
+
+Speed and score don't line up: the fastest model scored lowest of the four, and the two Qwen3.8
+runs scored the same at 53 and 90 tok/s. Inkling's prompt-processing speed wasn't recorded.
 
 ## What did each model solve?
 

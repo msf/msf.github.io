@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 278" width="100%" style="max-width:760px;height:auto" role="img" aria-label="Generation speed in tokens per second for each December run" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+<title>Generation speed in tokens per second for each December run</title>
+<text x="4.0" y="16.0" font-size="15" fill="#d8d8d8" text-anchor="start" font-weight="600" opacity="1.0">Generation speed during the December exam runs</text>
+<text x="4.0" y="34.0" font-size="12" fill="#a8a8a8" text-anchor="start" font-weight="400" opacity="1.0">tokens/s per request, one request at a time, 4-bit models</text>
+<path d="M6.0,48 H14.0 a2,2 0 0 1 2,2 V58.0 a2,2 0 0 1 -2,2 H6.0 a2,2 0 0 1 -2,-2 V50.0 a2,2 0 0 1 2,-2 Z" fill="#c08417"/>
+<text x="22.0" y="58.0" font-size="12" fill="#d8d8d8" text-anchor="start" font-weight="400" opacity="1.0">llama.cpp</text>
+<path d="M120.0,48 H128.0 a2,2 0 0 1 2,2 V58.0 a2,2 0 0 1 -2,2 H120.0 a2,2 0 0 1 -2,-2 V50.0 a2,2 0 0 1 2,-2 Z" fill="#3d8fc8"/>
+<text x="136.0" y="58.0" font-size="12" fill="#d8d8d8" text-anchor="start" font-weight="400" opacity="1.0">Radiance</text>
+<text x="234.0" y="91.0" font-size="13" fill="#d8d8d8" text-anchor="end" font-weight="400" opacity="1.0">Inkling-2-Mini · Radiance 2.6.0</text>
+<path d="M248.0,78 H616.6 a4,4 0 0 1 4,4 V92.0 a4,4 0 0 1 -4,4 H248.0 V78.0 Z" fill="#3d8fc8"/>
+<text x="630.6" y="91.0" font-size="13" fill="#d8d8d8" text-anchor="start" font-weight="600" opacity="1.0">~135</text>
+<text x="234.0" y="123.0" font-size="13" fill="#d8d8d8" text-anchor="end" font-weight="400" opacity="1.0">Qwen3.8-27B · Radiance 2.2.0</text>
+<path d="M248.0,110 H491.6 a4,4 0 0 1 4,4 V124.0 a4,4 0 0 1 -4,4 H248.0 V110.0 Z" fill="#3d8fc8"/>
+<text x="505.6" y="123.0" font-size="13" fill="#d8d8d8" text-anchor="start" font-weight="600" opacity="1.0">90</text>
+<text x="234.0" y="155.0" font-size="13" fill="#d8d8d8" text-anchor="end" font-weight="400" opacity="1.0">Qwen4-35B-A3B · llama.cpp b12977</text>
+<path d="M248.0,142 H479.4 a4,4 0 0 1 4,4 V156.0 a4,4 0 0 1 -4,4 H248.0 V142.0 Z" fill="#c08417"/>
+<text x="493.4" y="155.0" font-size="13" fill="#d8d8d8" text-anchor="start" font-weight="600" opacity="1.0">85</text>
+<text x="234.0" y="187.0" font-size="13" fill="#d8d8d8" text-anchor="end" font-weight="400" opacity="1.0">Qwen3.8-27B · llama.cpp b12977</text>
+<path d="M248.0,174 H391.4 a4,4 0 0 1 4,4 V188.0 a4,4 0 0 1 -4,4 H248.0 V174.0 Z" fill="#c08417"/>
+<text x="405.4" y="187.0" font-size="13" fill="#d8d8d8" text-anchor="start" font-weight="600" opacity="1.0">53</text>
+<text x="234.0" y="219.0" font-size="13" fill="#d8d8d8" text-anchor="end" font-weight="400" opacity="1.0">Qwen4-35B-A3B · Radiance, HDD</text>
+<path d="M248.0,206 H327.4 a4,4 0 0 1 4,4 V220.0 a4,4 0 0 1 -4,4 H248.0 V206.0 Z" fill="#3d8fc8"/>
+<text x="341.4" y="219.0" font-size="13" fill="#d8d8d8" text-anchor="start" font-weight="600" opacity="1.0">30</text>
+<text x="4.0" y="272.0" font-size="11" fill="#a8a8a8" text-anchor="start" font-weight="400" opacity="1.0">Inkling: sampled mid-run · Qwen4 on Radiance: model file on hard drives, stopped after 4 tasks</text>
+</svg>
