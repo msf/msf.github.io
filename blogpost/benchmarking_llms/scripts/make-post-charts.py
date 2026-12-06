@@ -182,7 +182,8 @@ def chart_scores():
     top, row_h, bh = 76, 40, 20
     height = top + len(rows) * row_h + 30
     x0, x1 = PAD_L, W - PAD_R - 74
-    sx = lambda v: (x1 - x0) * v / 64.0
+    max_score = 64  # domain30: 1 easy x1 + 24 medium x2 + 5 hard x3
+    sx = lambda v: (x1 - x0) * v / max_score
 
     b = header("exam_v4: weighted score on domain30",
                "30 in-domain Terminal-Bench 2.1 tasks, one attempt each · easy 1, "
@@ -198,7 +199,7 @@ def chart_scores():
         pts = [("easy", e * 1), ("medium", m * 2), ("hard", h * 3)]
         total = sum(p for _, p in pts)
         b += text(x0 - 14, y + 15, name, size=13, anchor="end")
-        b += (f'<rect x="{x0}" y="{y}" width="{sx(64):.1f}" height="{bh}" rx="4" '
+        b += (f'<rect x="{x0}" y="{y}" width="{sx(max_score):.1f}" height="{bh}" rx="4" '
               f'fill="{GRID}" opacity="0.5"/>\n')
         cx = x0
         drawn = [(t, p) for t, p in pts if p > 0]
@@ -207,10 +208,10 @@ def chart_scores():
             b += bar(cx, y, w, bh, TIER[tier],
                      round_left=(j == 0), round_right=(j == len(drawn) - 1))
             cx += sx(p)
-        b += text(x0 + sx(46) + 12, y + 15,
-                  f"{total}/46 ({round(100 * total / 46)}%)", size=13, weight="600")
+        b += text(x0 + sx(max_score) + 12, y + 15,
+                  f"{total}/{max_score} ({round(100 * total / max_score)}%)", size=13, weight="600")
 
-    b += text(INSET, height - 8, "tasks solved: 8, 7, 6, 5, 5, 4 of 20", size=11, fill=MUTED)
+    b += text(INSET, height - 8, "tasks solved: 20, 19, 18, 17, 16, 14, 14 of 30", size=11, fill=MUTED)
     return svg(height, b, "exam_v4 weighted scores by difficulty tier")
 
 
@@ -233,19 +234,18 @@ def chart_runtime():
 
     b = header("What 30 tasks cost in wall-clock time",
                "one attempt per task, one trial at a time · 34h25m total")
-    b += text(INSET, 55, "more failures → more time: a failed task burns its whole "
-              "agent timeout", size=12, fill=MUTED)
+    b += text(INSET, 55, "every task capped at 20 minutes of agent time", size=12, fill=MUTED)
 
     for i, (name, h, label, solved) in enumerate(rows):
         y = top + i * row_h
         b += text(x0 - 14, y + 15, name, size=13, anchor="end")
         b += bar(x0, y, sx(h), bh, BLUE)
-        b += text(x0 + sx(h) + 10, y + 15, f"{label}  ·  {solved}/20 solved",
+        b += text(x0 + sx(h) + 10, y + 15, f"{label}  ·  {solved}/30 solved",
                   size=13, fill=FG)
 
-    b += text(INSET, height - 8, "the full 89-task suite extrapolates to ~33h per "
-              "model — over a week of GPU time for six", size=11, fill=MUTED)
-    return svg(height, b, "Wall-clock runtime per model on the 20-task subset")
+    b += text(INSET, height - 8, "the 30 tasks sum to 8h12m of agent timeout, the "
+              "ceiling for a model that fails everything", size=11, fill=MUTED)
+    return svg(height, b, "Wall-clock runtime per model on domain30")
 
 
 # ── 5. per-model throughput observed during the exam runs ────────────────────
