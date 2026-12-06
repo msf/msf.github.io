@@ -6,7 +6,7 @@ date = "2026-05-21"
 
 I'm Miguel Mascarenhas Filipe, and I like to solve problems so much that one of my mottos is *"problems are waiting to be solved"*. On Twitter: *"Sui generis, creative & adventurer. Loves distributed systems, hard problems, and First Principles Engineering"*.
 
-At Dune I'm a Principal Engineer and Tech Lead.
+I'm an engineer & hacker, currently at Railway.
 
 My professional background has a ~6y stint on large scale distributed (and high throughput) systems at AWS/DynamoDB and Microsoft/Skype, and ~12y on startup environments from 20 to 250 people. My [resume](/resume.pdf) has more detail on my work and experience.
 
@@ -14,7 +14,7 @@ My professional background has a ~6y stint on large scale distributed (and high 
 
 I've been thinking about having a simple page where I can put some thoughts or share something, either about technical tastes, preferences or whatnot. I use [twitter](https://twitter.com/m3thos) to microblog.
 
-I kicked off this page with the contents of the "about me" internal page that we used in Dune (where I work). Please note that this page is my *personal* site, with *my personal opinions*.
+I kicked off this page with the contents of the "about me" internal page I wrote at Dune, where I worked at the time. Please note that this page is my *personal* site, with *my personal opinions*.
 
 ## Communication style
 

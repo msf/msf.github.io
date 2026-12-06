@@ -19,7 +19,7 @@ palette = 'base16-dark'
 
 [params.about]
 title = 'Miguel Filipe'
-description = 'Tech Lead @ Dune. Distributed systems, local LLMs, self-hosting. Lisbon.'
+description = 'Engineer & Hacker, currently at Railway. Distributed systems, local LLMs, self-hosting. Lisbon.'
 logo = '🐢'
 
 [[params.socialLinks]]
