@@ -80,3 +80,25 @@ From `LOCAL_LLM_CODING_BENCHMARKS.md`:
 - `unsloth--Nemotron-3-Nano-30B-A3B-GGUF` — partial/empty, safe to remove
 
 Not space-critical, but hygiene. Not this session.
+
+## 9. exam_v4 — curate the TB-2.1 candidate pool before sampling
+
+**What**: filter the 89-task pool to exclude tasks that are too exotic to be
+worth measuring, then draw the stratified subset from what remains. `strat20`
+samples the raw pool, and the draw included tasks nobody would pick on purpose
+(FEAL differential/linear cryptanalysis, `circuit-fibsqrt`, `make-doom-for-mips`).
+
+**Why not now**: two separate costs. Defining the exclusion rule is a task in
+itself — it must be a written criterion applied to all 89 and run through
+`scripts/tb21-make-subset.py`, not a hand-pick after seeing scores, which is
+exactly how `calib12` was discarded. And any new pool invalidates the existing
+numbers: re-running five models is another 36+ h of GPU time, so multiple
+hours-to-days of wall clock.
+
+**When picked up**: candidate criteria to evaluate — expert-time estimate vs
+agent timeout ratio (flags `circuit-fibsqrt` at 16 h against 60 m, both FEALs,
+`make-doom-for-mips`); verifiers that demand exact-output equality. Note that
+adding attempts per task on the *current* subset measures the noise floor,
+which is the more valuable missing number — do that first if only one fits.
+
+**Not soon.**
