@@ -310,99 +310,100 @@ def chart_throughput_by_model():
                           "exam_v4 runs")
 
 
-def chart_radiance_vs_llama():
-    """Qwen3.8-27B tg and pp on llama.cpp and Radiance, for part 7.
+# ── Part 7: one bar per model x engine run ───────────────────────────────────
+# Hue is the model, tone the engine: the darker step is llama.cpp, the lighter
+# Radiance. Two OKLCH steps (L 0.53 / 0.699) of the dataviz palette's dark slots
+# 1-3; the five colours used pass the validator all-pairs on #181818.
+P7_COLOUR = {
+    ("Qwen3.8-27B", "llama.cpp"): "#006bc8", ("Qwen3.8-27B", "Radiance"): "#4da0ff",
+    ("Qwen4-35B-A3B", "llama.cpp"): "#b14500", ("Qwen4-35B-A3B", "Radiance"): "#f57233",
+    ("Inkling-2-Mini", "Radiance"): "#29b796",
+}
+P7_MODELS = (("Qwen3.8-27B", "#4da0ff"), ("Qwen4-35B-A3B", "#f57233"),
+             ("Inkling-2-Mini", "#29b796"))
+P7_OUT = OUT.parent / "qwen4"
 
-    Two panels, one scale each (tg and pp differ ~30x). Colour is the engine,
-    the same in both panels; row order is identical so a row can be tracked
-    down the figure. "synthetic" is bench.py (1024-token answer, 12.2K-token
-    cold prompt, greedy, one request); "agent load" is per-request server
-    timings from exam runs: llama.cpp b12977 on domain30 (prompts of 512+ new
-    tokens), Radiance 2.2.0 on strat20 (uncached prompts). Sources: wiki
-    llm-exam-suite and part 7's tables.
-    """
-    engine = {"llama.cpp": AMBER, "Radiance": BLUE}
-    rows = [  # (label, engine, tg tok/s, pp tok/s)
-        ("synthetic · llama.cpp b12359", "llama.cpp", 54.0, 1002),
-        ("synthetic · Radiance 2.2.0", "Radiance", 93.6, 2924),
-        ("agent load · llama.cpp b12977", "llama.cpp", 53.0, 757),
-        ("agent load · Radiance 2.2.0", "Radiance", 89.7, 2310),
-    ]
-    row_h, bh = 32, 18
-    panel_gap = 34
-    top_a = 92
-    top_b = top_a + len(rows) * row_h + panel_gap
-    height = top_b + len(rows) * row_h + 26
-    x0, x1 = PAD_L + 20, W - PAD_R - 58
-
-    b = header("Qwen3.8-27B: Radiance against llama.cpp on the R9700",
-               "same model at 4-bit, one request at a time")
-    lx = INSET
-    for name, colour in engine.items():
-        b += bar(lx, 48, 12, 12, colour, r=2, round_left=True)
-        b += text(lx + 18, 58, name, size=12, fill=FG)
-        lx += 18 + 8 * len(name) + 24
-
-    def panel(y_label, title, idx, mx, fmt):
-        s = text(INSET, y_label, title, size=13, weight="600")
-        sx = lambda v: (x1 - x0) * v / mx
-        for i, row in enumerate(rows):
-            y = y_label + 14 + i * row_h
-            v = row[idx]
-            s += text(x0 - 14, y + 13, row[0], size=13, anchor="end")
-            s += bar(x0, y, sx(v), bh, engine[row[1]])
-            s += text(x0 + sx(v) + 10, y + 13, fmt(v), size=13, weight="600")
-        return s
-
-    b += panel(top_a - 14, "Generation (tg)  ·  tokens/s", 2, 100.0, lambda v: f"{v:g}")
-    b += panel(top_b - 14, "Prompt processing (pp)  ·  prompt tokens/s", 3, 3000.0,
-               lambda v: f"{v:,}")
-    b += text(INSET, height - 6,
-              "Radiance: about 1.7x on tg and 3x on pp · same score on domain30, 42 vs 43",
-              size=11, fill=MUTED)
-    return svg(height, b, "Qwen3.8-27B generation and prompt-processing speed on "
-                          "llama.cpp and Radiance")
+# (model, engine label, engine, score /64 or None, tasks, pp tok/s or None, tg tok/s)
+# pp/tg: per-request server timings during the exam runs (agent load), prompts
+# of 512+ new tokens for pp. Qwen3.8 on Radiance: its strat20 run (no domain30
+# metrics kept). Inkling tg: three requests sampled from the container log
+# mid-run; its pp, and Qwen4-on-Radiance's, weren't recorded. Qwen4 on Radiance
+# ran from hard drives and was stopped after 4 tasks.
+P7_RUNS = [
+    ("Qwen3.8-27B", "llama.cpp b12977", "llama.cpp", 43, "21/30", 757, 53.4),
+    ("Qwen3.8-27B", "Radiance 2.2.0", "Radiance", 42, "20/30", 2310, 89.7),
+    ("Qwen4-35B-A3B", "llama.cpp b12977", "llama.cpp", 42, "20/30", 1569, 85.3),
+    ("Inkling-2-Mini", "Radiance 2.6.0", "Radiance", 38, "19/30", None, 135.0),
+    ("Qwen4-35B-A3B", "Radiance 2.6.0, HDD", "Radiance", None, "0/4", None, 30.2),
+]
 
 
-def chart_december_tg():
-    """Generation speed under agent load for every December run, for part 7.
+def p7_legend(y):
+    s, lx = "", INSET
+    for name, colour in P7_MODELS:
+        s += bar(lx, y, 12, 12, colour, r=2, round_left=True)
+        s += text(lx + 18, y + 10, name, size=12)
+        lx += 18 + 7.4 * len(name) + 22
+    s += text(lx, y + 10, "darker: llama.cpp  ·  lighter: Radiance", size=12, fill=MUTED)
+    return s
 
-    One panel (tg only): Inkling's and Qwen4-on-Radiance's prompt processing
-    wasn't recorded, because the Radiance test container isn't scraped and its
-    log went with it. Inkling's tg is three requests sampled from the container
-    log mid-run (139, 135, 133); Qwen4 on Radiance is the HDD-bound run stopped
-    after 4 tasks. Qwen3.8 on Radiance is its strat20 run (no domain30 metrics).
-    """
-    engine = {"llama.cpp": AMBER, "Radiance": BLUE}
-    rows = [  # (label, engine, tg tok/s, value label)
-        ("Inkling-2-Mini · Radiance 2.6.0", "Radiance", 135.0, "~135"),
-        ("Qwen3.8-27B · Radiance 2.2.0", "Radiance", 89.7, "90"),
-        ("Qwen4-35B-A3B · llama.cpp b12977", "llama.cpp", 85.3, "85"),
-        ("Qwen3.8-27B · llama.cpp b12977", "llama.cpp", 53.4, "53"),
-        ("Qwen4-35B-A3B · Radiance, HDD", "Radiance", 30.2, "30"),
-    ]
-    row_h, bh = 32, 18
-    top = 92
-    height = top + len(rows) * row_h + 26
-    x0, x1 = PAD_L + 40, W - PAD_R - 58
-    sx = lambda v: (x1 - x0) * v / 150.0
 
-    b = header("Generation speed during the December exam runs",
-               "tokens/s per request, one request at a time, 4-bit models")
-    lx = INSET
-    for name, colour in engine.items():
-        b += bar(lx, 48, 12, 12, colour, r=2, round_left=True)
-        b += text(lx + 18, 58, name, size=12, fill=FG)
-        lx += 18 + 8 * len(name) + 24
-    for i, (name, eng, v, lab) in enumerate(rows):
-        y = top - 14 + i * row_h
-        b += text(x0 - 14, y + 13, name, size=13, anchor="end")
-        b += bar(x0, y, sx(v), bh, engine[eng])
+def p7_bars(title, subtitle, rows, mx, foot):
+    """rows: (label, colour, value or None, value label). None draws no bar."""
+    row_h, bh, top = 32, 18, 86
+    height = top + len(rows) * row_h + 28
+    x0, x1 = PAD_L + 70, W - PAD_R - 110
+    sx = lambda v: (x1 - x0) * v / mx
+    b = header(title, subtitle) + p7_legend(46)
+    for i, (label, colour, v, lab) in enumerate(rows):
+        y = top - 6 + i * row_h
+        b += text(x0 - 14, y + 13, label, size=13, anchor="end")
+        if v is None:
+            b += text(x0, y + 13, lab, size=12, fill=MUTED)
+            continue
+        b += bar(x0, y, sx(v), bh, colour)
         b += text(x0 + sx(v) + 10, y + 13, lab, size=13, weight="600")
-    b += text(INSET, height - 6,
-              "Inkling: sampled mid-run · Qwen4 on Radiance: model file on hard drives, "
-              "stopped after 4 tasks", size=11, fill=MUTED)
-    return svg(height, b, "Generation speed in tokens per second for each December run")
+    b += text(INSET, height - 6, foot, size=11, fill=MUTED)
+    return svg(height, b, title)
+
+
+def p7_label(r):
+    return f"{r[0]} · {r[1]}"
+
+
+def chart_p7_scores():
+    rows = [(p7_label(r), P7_COLOUR[(r[0], r[2])], r[3],
+             f"{r[3]}/64 · {r[4]} tasks" if r[3] is not None else "stopped after 4 tasks (0 passed)")
+            for r in P7_RUNS]
+    return p7_bars("domain30 score, December", "30 Terminal-Bench 2.1 tasks, one attempt, "
+                   "20 min each · easy 1, medium 2, hard 3, max 64", rows, 64.0,
+                   "Qwen4 on Radiance read its 19 GiB lookup table from hard drives; re-run pending")
+
+
+def p7_speed_order():
+    """Sorted by pp, highest first; runs without pp keep their order at the end."""
+    have = sorted((r for r in P7_RUNS if r[5] is not None), key=lambda r: -r[5])
+    return have + [r for r in P7_RUNS if r[5] is None]
+
+
+def chart_p7_pp():
+    rows = [(p7_label(r), P7_COLOUR[(r[0], r[2])], r[5],
+             f"{r[5]:,}" if r[5] is not None else "not recorded")
+            for r in p7_speed_order()]
+    return p7_bars("Prompt processing (pp) during the exam runs",
+                   "prompt tokens/s per request, prompts of 512+ new tokens, one request at a time",
+                   rows, 2500.0,
+                   "Qwen3.8 on Radiance: its strat20 run · Radiance test container wasn't monitored")
+
+
+def chart_p7_tg():
+    rows = [(p7_label(r), P7_COLOUR[(r[0], r[2])], r[6],
+             f"~{r[6]:.0f}" if r[0] == "Inkling-2-Mini" else f"{r[6]:.0f}")
+            for r in p7_speed_order()]
+    return p7_bars("Generation (tg) during the exam runs",
+                   "tokens/s per request, one request at a time · same order as the pp chart",
+                   rows, 150.0,
+                   "Inkling: sampled mid-run · Qwen4 on Radiance: model file on hard drives")
 
 
 def main():
@@ -415,15 +416,12 @@ def main():
         path = OUT / f"{name}.svg"
         path.write_text(fn())
         print(f"wrote {path}")
-    qwen4 = OUT.parent / "qwen4"
-    qwen4.mkdir(parents=True, exist_ok=True)
-    path = qwen4 / "radiance-vs-llamacpp-qwen38.svg"
-    path.write_text(chart_radiance_vs_llama())
-    print(f"wrote {path}")
-    path = qwen4 / "december-tg-by-run.svg"
-    path.write_text(chart_december_tg())
-    print(f"wrote {path}")
-
+    P7_OUT.mkdir(parents=True, exist_ok=True)
+    for name, fn in (("p7-scores", chart_p7_scores), ("p7-pp", chart_p7_pp),
+                     ("p7-tg", chart_p7_tg)):
+        path = P7_OUT / f"{name}.svg"
+        path.write_text(fn())
+        print(f"wrote {path}")
 
 if __name__ == "__main__":
     main()

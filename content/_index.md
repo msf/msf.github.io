@@ -8,7 +8,7 @@ Most of the writing lives under **[Posts](/post/)**. Talks I've given, slides, a
 
 ## Recent
 
-- *Dec 2026* — [Radiance vs llama.cpp on a Radeon R9700, plus Qwen4 and Inkling-2-Mini](/post/local-llm-qwen4-r9700/)
+- *Dec 2026* — [Qwen4, Inkling-2-Mini and Qwen3.8 on an R9700 (llama.cpp and Radiance)](/post/local-llm-qwen4-r9700/)
 - *Aug 2026* — [Running a subset of Terminal-Bench to evaluate local models on an R9700](/post/local-llm-terminal-bench/)
 - *Aug 2026* — [Dense LLMs on a Radeon R9700, and the end of exam_v3](/post/local-llm-dense-models-r9700/)
 - *Jul 2026* — [DEBS 2026: DuneCP, an event-driven control plane for DuneSQL](/post/debs-2026-dunecp/)
