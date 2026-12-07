@@ -5,6 +5,9 @@ date: 2026-12-06T12:00:00Z
 
 *December 2026*[^1]
 
+*Updated 7 December: Qwen4 on Radiance with its lookup table on the NVMe, a synthetic speed
+benchmark, and the RAM Radiance needs to hold that table (26 GiB, not 23).*
+
 *Part 7/7 — **Part 7** ← [Part 6](https://blog.mfilipe.eu/post/local-llm-terminal-bench/) ← [Part 5](https://blog.mfilipe.eu/post/local-llm-dense-models-r9700/) ← [Part 4](https://blog.mfilipe.eu/post/benchmarking_llms-v3-rebuild/) ← [Part 3](https://blog.mfilipe.eu/post/local-llm-coding-harder-test/) ← [Part 2](https://blog.mfilipe.eu/post/local-llm-performance-framework13/) ← [Part 1](https://blog.mfilipe.eu/post/benchmarking-local-llms-go-coding/)*
 
 [^1]: Co-authored with Claude Opus 5.5.
@@ -44,8 +47,21 @@ processing (pp):
 - **Radiance makes Qwen3.8-27B about 1.7x faster on tg and 3x on pp** than llama.cpp.
 - **Qwen4 on llama.cpp is about as fast as Qwen3.8 on Radiance**: it's a mixture of experts with about
   3B of its 35B parameters active per token.
-- **Inkling-2-Mini generates fastest**, about 135 tok/s. Its pp wasn't recorded: the Radiance test
-  container's log was deleted with the container. It's kept from now on.
+- **Inkling-2-Mini generates fastest**, about 135 tok/s. Its pp wasn't recorded during the exam: the
+  Radiance test container's log was deleted with the container. The benchmark below has it.
+
+A synthetic benchmark fills in the gaps: one 1024-token answer to a coding prompt (tg) and one
+12K-token prompt (pp), one request each, thinking on. It is a different load from the exam, so
+compare its rows with each other, not with the charts:
+
+| model | engine | tg tok/s | pp tok/s |
+|---|---|---|---|
+| Qwen4-35B-A3B | Radiance 2.6.0, lookup table on NVMe | **203** | **9,632** |
+| Inkling-2-Mini | Radiance 2.6.0 | **223** | 6,233 |
+| Qwen4-35B-A3B | llama.cpp b12977 | 97 | 2,929 |
+| Qwen3.8-27B | Radiance 2.6.0 | 91 | 2,930 |
+
+Qwen3.8-27B on llama.cpp b12977 isn't in it yet.
 
 ## Where does Qwen4-35B-A3B land?
 
@@ -56,10 +72,15 @@ cryptanalysis, DNA primer design, COBOL).
 
 ### Why isn't Qwen4 on Radiance?
 
-Radiance 2.6.0 serves Qwen4, but 19 GiB of its 40.5 GiB model file is a lookup table read from disk on
-every token, and my models sit on hard drives. It generated 30 tok/s, a third of llama.cpp's speed,
-so I stopped it after 4 tasks. It needs the table on an SSD, or 23 GiB of free RAM, before it's a
-fair run.
+Radiance 2.6.0 serves Qwen4, but 19 GiB of its 40.5 GiB model file is a lookup table: every token
+reads a few rows from it, at random places, with direct I/O, so no cache helps. My models sit on hard
+drives. It generated 30 tok/s, a third of llama.cpp's speed, so I stopped it after 4 tasks.
+
+llama.cpp has the same table, 10.7 GiB in its quant, and avoids the problem only because I load it into
+RAM at startup; read lazily from the same drives, it generated 23 tok/s. Radiance can keep its table
+in RAM too, but asks for about 26 GiB free (the table, 3 GiB of other host buffers and a 4 GiB
+margin), more than this 30 GiB machine has. With the table copied to the NVMe drive it generates 203
+tok/s, twice llama.cpp, in the benchmark above. Its exam run from the NVMe is next.
 
 ## How does Inkling-2-Mini do?
 
@@ -134,6 +155,6 @@ Qwen3.8.
 
 ## What's next
 
-- Qwen4 on Radiance, with its lookup table on SSD.
-- A synthetic speed benchmark of all five runs, to fill in the missing pp.
+- Qwen4 on Radiance's exam, with its lookup table on the NVMe.
+- Qwen3.8-27B on llama.cpp b12977 in the synthetic benchmark.
 - A second run of the top three, to measure the noise.
