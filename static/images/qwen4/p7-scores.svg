@@ -12,16 +12,17 @@
 <text x="264.0" y="93.0" font-size="13" fill="#d8d8d8" text-anchor="end" font-weight="400" opacity="1.0">Qwen3.8-27B · llama.cpp b12977</text>
 <path d="M278.0,80 H497.1 a4,4 0 0 1 4,4 V94.0 a4,4 0 0 1 -4,4 H278.0 V80.0 Z" fill="#006bc8"/>
 <text x="511.1" y="93.0" font-size="13" fill="#d8d8d8" text-anchor="start" font-weight="600" opacity="1.0">43/64 · 21/30 tasks</text>
-<text x="264.0" y="125.0" font-size="13" fill="#d8d8d8" text-anchor="end" font-weight="400" opacity="1.0">Qwen3.8-27B · Radiance 2.2.0</text>
-<path d="M278.0,112 H491.9 a4,4 0 0 1 4,4 V126.0 a4,4 0 0 1 -4,4 H278.0 V112.0 Z" fill="#4da0ff"/>
+<text x="264.0" y="125.0" font-size="13" fill="#d8d8d8" text-anchor="end" font-weight="400" opacity="1.0">Qwen4-35B-A3B · Radiance 2.6.0</text>
+<path d="M278.0,112 H491.9 a4,4 0 0 1 4,4 V126.0 a4,4 0 0 1 -4,4 H278.0 V112.0 Z" fill="#f57233"/>
 <text x="505.9" y="125.0" font-size="13" fill="#d8d8d8" text-anchor="start" font-weight="600" opacity="1.0">42/64 · 20/30 tasks</text>
-<text x="264.0" y="157.0" font-size="13" fill="#d8d8d8" text-anchor="end" font-weight="400" opacity="1.0">Qwen4-35B-A3B · llama.cpp b12977</text>
-<path d="M278.0,144 H491.9 a4,4 0 0 1 4,4 V158.0 a4,4 0 0 1 -4,4 H278.0 V144.0 Z" fill="#b14500"/>
+<text x="264.0" y="157.0" font-size="13" fill="#d8d8d8" text-anchor="end" font-weight="400" opacity="1.0">Qwen3.8-27B · Radiance 2.2.0</text>
+<path d="M278.0,144 H491.9 a4,4 0 0 1 4,4 V158.0 a4,4 0 0 1 -4,4 H278.0 V144.0 Z" fill="#4da0ff"/>
 <text x="505.9" y="157.0" font-size="13" fill="#d8d8d8" text-anchor="start" font-weight="600" opacity="1.0">42/64 · 20/30 tasks</text>
-<text x="264.0" y="189.0" font-size="13" fill="#d8d8d8" text-anchor="end" font-weight="400" opacity="1.0">Inkling-2-Mini · Radiance 2.6.0</text>
-<path d="M278.0,176 H471.1 a4,4 0 0 1 4,4 V190.0 a4,4 0 0 1 -4,4 H278.0 V176.0 Z" fill="#29b796"/>
-<text x="485.1" y="189.0" font-size="13" fill="#d8d8d8" text-anchor="start" font-weight="600" opacity="1.0">38/64 · 19/30 tasks</text>
-<text x="264.0" y="221.0" font-size="13" fill="#d8d8d8" text-anchor="end" font-weight="400" opacity="1.0">Qwen4-35B-A3B · Radiance 2.6.0, HDD</text>
-<text x="278.0" y="221.0" font-size="12" fill="#a8a8a8" text-anchor="start" font-weight="400" opacity="1.0">stopped after 4 tasks (0 passed)</text>
-<text x="4.0" y="268.0" font-size="11" fill="#a8a8a8" text-anchor="start" font-weight="400" opacity="1.0">Qwen4 on Radiance read its 19 GiB lookup table from hard drives; re-run pending</text>
+<text x="264.0" y="189.0" font-size="13" fill="#d8d8d8" text-anchor="end" font-weight="400" opacity="1.0">Qwen4-35B-A3B · llama.cpp b12977</text>
+<path d="M278.0,176 H491.9 a4,4 0 0 1 4,4 V190.0 a4,4 0 0 1 -4,4 H278.0 V176.0 Z" fill="#b14500"/>
+<text x="505.9" y="189.0" font-size="13" fill="#d8d8d8" text-anchor="start" font-weight="600" opacity="1.0">42/64 · 20/30 tasks</text>
+<text x="264.0" y="221.0" font-size="13" fill="#d8d8d8" text-anchor="end" font-weight="400" opacity="1.0">Inkling-2-Mini · Radiance 2.6.0</text>
+<path d="M278.0,208 H471.1 a4,4 0 0 1 4,4 V222.0 a4,4 0 0 1 -4,4 H278.0 V208.0 Z" fill="#29b796"/>
+<text x="485.1" y="221.0" font-size="13" fill="#d8d8d8" text-anchor="start" font-weight="600" opacity="1.0">38/64 · 19/30 tasks</text>
+<text x="4.0" y="268.0" font-size="11" fill="#a8a8a8" text-anchor="start" font-weight="400" opacity="1.0">Qwen4 on Radiance: lookup table on the NVMe, on the live server</text>
 </svg>

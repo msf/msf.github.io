@@ -327,14 +327,14 @@ P7_OUT = OUT.parent / "qwen4"
 # pp/tg: per-request server timings during the exam runs (agent load), prompts
 # of 512+ new tokens for pp. Qwen3.8 on Radiance: its strat20 run (no domain30
 # metrics kept). Inkling tg: three requests sampled from the container log
-# mid-run; its pp, and Qwen4-on-Radiance's, weren't recorded. Qwen4 on Radiance
-# ran from hard drives and was stopped after 4 tasks.
+# mid-run; its pp wasn't recorded. Qwen4 on Radiance: the live server, lookup
+# table on the NVMe, medians of its 590 requests in the journal.
 P7_RUNS = [
     ("Qwen3.8-27B", "llama.cpp b12977", "llama.cpp", 43, "21/30", 757, 53.4),
+    ("Qwen4-35B-A3B", "Radiance 2.6.0", "Radiance", 42, "20/30", 8069, 171.0),
     ("Qwen3.8-27B", "Radiance 2.2.0", "Radiance", 42, "20/30", 2310, 89.7),
     ("Qwen4-35B-A3B", "llama.cpp b12977", "llama.cpp", 42, "20/30", 1569, 85.3),
     ("Inkling-2-Mini", "Radiance 2.6.0", "Radiance", 38, "19/30", None, 135.0),
-    ("Qwen4-35B-A3B", "Radiance 2.6.0, HDD", "Radiance", None, "0/4", None, 30.2),
 ]
 
 
@@ -377,7 +377,7 @@ def chart_p7_scores():
             for r in P7_RUNS]
     return p7_bars("domain30 score, December", "30 Terminal-Bench 2.1 tasks, one attempt, "
                    "20 min each · easy 1, medium 2, hard 3, max 64", rows, 64.0,
-                   "Qwen4 on Radiance read its 19 GiB lookup table from hard drives; re-run pending")
+                   "Qwen4 on Radiance: lookup table on the NVMe, on the live server")
 
 
 def p7_speed_order():
@@ -392,8 +392,8 @@ def chart_p7_pp():
             for r in p7_speed_order()]
     return p7_bars("Prompt processing (pp) during the exam runs",
                    "prompt tokens/s per request, prompts of 512+ new tokens, one request at a time",
-                   rows, 2500.0,
-                   "Qwen3.8 on Radiance: its strat20 run · Radiance test container wasn't monitored")
+                   rows, 9000.0,
+                   "Qwen3.8 on Radiance: its strat20 run · Inkling's test container wasn't monitored")
 
 
 def chart_p7_tg():
@@ -402,8 +402,8 @@ def chart_p7_tg():
             for r in p7_speed_order()]
     return p7_bars("Generation (tg) during the exam runs",
                    "tokens/s per request, one request at a time · same order as the pp chart",
-                   rows, 150.0,
-                   "Inkling: sampled mid-run · Qwen4 on Radiance: model file on hard drives")
+                   rows, 190.0,
+                   "Inkling: sampled mid-run · Qwen4 on Radiance: lookup table on the NVMe")
 
 
 def main():
