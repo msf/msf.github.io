@@ -5,9 +5,6 @@ date: 2026-08-13T18:00:00+01:00
 
 *August 2026, rewritten December 2026*[^1]
 
-> **Work in progress.** The December re-runs are still going; rows marked running or queued, and
-> WIP cells, fill in as they finish.
-
 *Part 6/7 — [Part 7](https://blog.mfilipe.eu/post/local-llm-qwen4-r9700/) ← **Part 6** ← [Part 5](https://blog.mfilipe.eu/post/local-llm-dense-models-r9700/) ← [Part 4](https://blog.mfilipe.eu/post/benchmarking_llms-v3-rebuild/) ← [Part 3](https://blog.mfilipe.eu/post/local-llm-coding-harder-test/) ← [Part 2](https://blog.mfilipe.eu/post/local-llm-performance-framework13/) ← [Part 1](https://blog.mfilipe.eu/post/benchmarking-local-llms-go-coding/)*
 
 [^1]: Co-authored with Claude Opus 5 and Claude Opus 5.5.
@@ -30,9 +27,9 @@ December, llama.cpp b12977:
 | model | score /64 | easy | medium | hard | tasks | hit 20 min | runtime |
 |---|---|---|---|---|---|---|---|
 | Qwen3.8-27B | **43** | 1/1 | 18/24 | 2/5 | 21/30 | 9 | 4h58m |
-| Qwen3.6-35B-A3B | running: 20 after 18 tasks | | | | 9/18 | 5 | |
-| Gemma 4 31B QAT | queued | | | | | | |
-| Qwen3.6-27B | queued | | | | | | |
+| Qwen3.6-27B | **32** | 1/1 | 14/24 | 1/5 | 16/30 | 9 | 4h28m |
+| Gemma 4 31B QAT | **29** | 1/1 | 11/24 | 2/5 | 14/30 | 3 | 3h52m |
+| Qwen3.6-35B-A3B | **28** | 1/1 | 9/24 | 3/5 | 13/30 | 9 | 4h32m |
 
 August, llama.cpp b10362, when I built the subset. The same settings, plus three arms I haven't
 re-run: Qwen3.6-27B at Q6, Muse Glimmer 30B (Meta's own quant) and Gemma 4 26B-A4B:
@@ -47,49 +44,53 @@ re-run: Qwen3.6-27B at Q6, Muse Glimmer 30B (Meta's own quant) and Gemma 4 26B-A
 | Gemma 4 26B-A4B | **29** | 1/1 | 11/24 | 2/5 | 14/30 | 4h33m |
 | Gemma 4 31B QAT | **28** | 1/1 | 12/24 | 1/5 | 14/30 | 4h48m |
 
-Qwen3.8-27B went from 36 to 43. Between the two runs llama.cpp moved about 2,600 builds and Unsloth
-re-quantized Qwen3.8 in November, so a change in a row is the model plus the software around it.
-In August every model solved between 14 and 20 of the 30 tasks: 44% to 64% of my own kind of work,
-on one 32 GB consumer card.
+Between the two runs Qwen3.8-27B went from 36 to 43, Gemma 4 31B held at 28-29, and both Qwen3.6
+models dropped 7-8 points: the 27B from 40 to 32 (hard tasks, 3 of 5 to 1) and the 35B from 35 to 28
+(medium tasks, 14 of 24 to 9). In between, llama.cpp moved about 2,600 builds and Unsloth re-quantized
+Qwen3.8, so a change in a row is the model plus the software around it, and one run each can't
+separate a regression from noise. The Qwen3.6 drop is what I'd re-run first.
+
+Every model solves between 13 and 21 of the 30 tasks: 43% to 70% of my own kind of work, on one 32 GB
+consumer card.
 
 Qwen4 and the Radiance engine are in [Part 7](https://blog.mfilipe.eu/post/local-llm-qwen4-r9700/).
 
 ### What did each model solve?
 
-December columns: Qwen3.8-27B, Qwen3.6-27B, Qwen3.6-35B-A3B, Gemma 4 31B QAT. WIP is a task not run yet.
+December columns: Qwen3.8-27B, Qwen3.6-27B, Qwen3.6-35B-A3B, Gemma 4 31B QAT.
 
 | task | tier | 3.8 27B | 3.6 27B | 3.6 35B | Gemma 31B |
 |---|---|---|---|---|---|
-| `fix-git` | easy | ✅ | WIP | ✅ | WIP |
-| `build-cython-ext` | medium | · | WIP | · | WIP |
-| `build-pov-ray` | medium | · | WIP | · | WIP |
-| `code-from-image` | medium | ✅ | WIP | · | WIP |
-| `compile-compcert` | medium | · | WIP | · | WIP |
-| `constraints-scheduling` | medium | ✅ | WIP | WIP | WIP |
-| `crack-7z-hash` | medium | ✅ | WIP | WIP | WIP |
-| `custom-memory-heap-crash` | medium | · | WIP | WIP | WIP |
-| `db-wal-recovery` | medium | ✅ | WIP | WIP | WIP |
-| `extract-elf` | medium | ✅ | WIP | · | WIP |
-| `git-multibranch` | medium | ✅ | WIP | WIP | WIP |
-| `headless-terminal` | medium | ✅ | WIP | · | WIP |
-| `hf-model-inference` | medium | ✅ | WIP | ✅ | WIP |
-| `kv-store-grpc` | medium | ✅ | WIP | · | WIP |
-| `large-scale-text-editing` | medium | ✅ | WIP | WIP | WIP |
-| `log-summary-date-ranges` | medium | ✅ | WIP | ✅ | WIP |
-| `mailman` | medium | · | WIP | · | WIP |
-| `multi-source-data-merger` | medium | ✅ | WIP | ✅ | WIP |
-| `nginx-request-logging` | medium | ✅ | WIP | WIP | WIP |
-| `openssl-selfsigned-cert` | medium | ✅ | WIP | ✅ | WIP |
-| `qemu-startup` | medium | · | WIP | WIP | WIP |
-| `regex-log` | medium | ✅ | WIP | ✅ | WIP |
-| `sqlite-db-truncate` | medium | ✅ | WIP | WIP | WIP |
-| `sqlite-with-gcov` | medium | ✅ | WIP | · | WIP |
-| `vulnerable-secret` | medium | ✅ | WIP | WIP | WIP |
-| `cancel-async-tasks` | hard | · | WIP | ✅ | WIP |
-| `configure-git-webserver` | hard | ✅ | WIP | ✅ | WIP |
-| `fix-code-vulnerability` | hard | ✅ | WIP | ✅ | WIP |
-| `torch-pipeline-parallelism` | hard | · | WIP | WIP | WIP |
-| `video-processing` | hard | · | WIP | WIP | WIP |
+| `fix-git` | easy | ✅ | ✅ | ✅ | ✅ |
+| `build-cython-ext` | medium | · | · | · | · |
+| `build-pov-ray` | medium | · | · | · | ✅ |
+| `code-from-image` | medium | ✅ | ✅ | · | ✅ |
+| `compile-compcert` | medium | · | · | · | · |
+| `constraints-scheduling` | medium | ✅ | ✅ | ✅ | ✅ |
+| `crack-7z-hash` | medium | ✅ | ✅ | · | · |
+| `custom-memory-heap-crash` | medium | · | · | · | · |
+| `db-wal-recovery` | medium | ✅ | · | · | · |
+| `extract-elf` | medium | ✅ | · | · | · |
+| `git-multibranch` | medium | ✅ | ✅ | ✅ | · |
+| `headless-terminal` | medium | ✅ | ✅ | · | ✅ |
+| `hf-model-inference` | medium | ✅ | ✅ | ✅ | ✅ |
+| `kv-store-grpc` | medium | ✅ | ✅ | · | ✅ |
+| `large-scale-text-editing` | medium | ✅ | · | · | · |
+| `log-summary-date-ranges` | medium | ✅ | ✅ | ✅ | · |
+| `mailman` | medium | · | · | · | · |
+| `multi-source-data-merger` | medium | ✅ | ✅ | ✅ | ✅ |
+| `nginx-request-logging` | medium | ✅ | ✅ | · | ✅ |
+| `openssl-selfsigned-cert` | medium | ✅ | ✅ | ✅ | ✅ |
+| `qemu-startup` | medium | · | · | · | · |
+| `regex-log` | medium | ✅ | ✅ | ✅ | ✅ |
+| `sqlite-db-truncate` | medium | ✅ | ✅ | ✅ | · |
+| `sqlite-with-gcov` | medium | ✅ | · | · | ✅ |
+| `vulnerable-secret` | medium | ✅ | ✅ | ✅ | · |
+| `cancel-async-tasks` | hard | · | · | ✅ | ✅ |
+| `configure-git-webserver` | hard | ✅ | · | ✅ | ✅ |
+| `fix-code-vulnerability` | hard | ✅ | ✅ | ✅ | · |
+| `torch-pipeline-parallelism` | hard | · | · | · | · |
+| `video-processing` | hard | · | · | · | · |
 
 August columns: Qwen3.6-27B Q6, Qwen3.6-27B, Qwen3.8-27B, Qwen3.6-35B-A3B, Muse Glimmer, Gemma 4 26B-A4B, Gemma 4 31B QAT.
 
